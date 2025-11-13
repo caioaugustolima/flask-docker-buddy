@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Container, Database, Lock, Mail, User } from "lucide-react";
+import { Container, Database, Lock, Mail, User, GraduationCap } from "lucide-react";
+import Footer from "@/components/Footer";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -39,7 +40,8 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-muted/30 to-background">
+    <div className="min-h-screen flex flex-col">
+      <div className="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-background via-muted/30 to-background">
       <div className="w-full max-w-6xl grid md:grid-cols-2 gap-8 items-center">
         {/* Left side - Branding */}
         <div className="hidden md:block space-y-6">
@@ -51,13 +53,19 @@ const Login = () => {
           </div>
           
           <div className="space-y-4">
-            <h2 className="text-4xl font-bold leading-tight">
-              Sistema de Container
-              <br />
-              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                com Flask & Docker
-              </span>
-            </h2>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+                <GraduationCap className="w-4 h-4 text-primary" />
+                <span className="font-medium">Projeto Acadêmico - Faculdade Descomplica</span>
+              </div>
+              <h2 className="text-4xl font-bold leading-tight">
+                Sistema de Container
+                <br />
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  com Flask & Docker
+                </span>
+              </h2>
+            </div>
             <p className="text-muted-foreground text-lg">
               Portal web para demonstração de aplicações containerizadas.
               Desenvolvido com Flask, MySQL e Docker.
@@ -166,6 +174,8 @@ const Login = () => {
           </CardContent>
         </Card>
       </div>
+      </div>
+      <Footer />
     </div>
   );
 };
