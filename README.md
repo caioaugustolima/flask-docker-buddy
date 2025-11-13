@@ -1,73 +1,166 @@
-# Welcome to your Lovable project
+# 🎓 Sistema de Containers com Flask & Docker
 
-## Project info
+> Projeto acadêmico desenvolvido para a disciplina de Fundamentos do Desenvolvimento com Containers - **Faculdade Descomplica**
 
-**URL**: https://lovable.dev/projects/50fa2c31-d455-4e04-93de-358222f5c861
+## 📋 Sobre o Projeto
 
-## How can I edit this code?
+Este projeto foi desenvolvido como parte de uma atividade avaliativa da Faculdade Descomplica, com foco em demonstrar o funcionamento e as vantagens do uso de containers no desenvolvimento de aplicações web.
 
-There are several ways of editing your application.
+O sistema consiste em um portal web simples construído com Flask, que se conecta a um banco de dados MySQL, tudo orquestrado através de containers Docker. O objetivo principal é mapear o comportamento de uma aplicação enquanto ela roda em um ambiente containerizado.
 
-**Use Lovable**
+## 🎯 Objetivos de Aprendizado
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/50fa2c31-d455-4e04-93de-358222f5c861) and start prompting.
+- Compreender os fundamentos de containerização com Docker
+- Configurar e orquestrar múltiplos containers usando Docker Compose
+- Integrar uma aplicação Flask com banco de dados MySQL em containers
+- Implementar um sistema de autenticação básico
+- Entender as vantagens de ambientes de desenvolvimento padronizados
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🛠️ Tecnologias Utilizadas
 
-**Use your preferred IDE**
+- **Frontend**: React + TypeScript + Tailwind CSS
+- **Backend**: Flask (Python)
+- **Banco de Dados**: MySQL 8.0
+- **Containerização**: Docker + Docker Compose
+- **Gerenciamento de Estado**: React Hooks
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🐳 O que são Containers?
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Containers são unidades padronizadas de software que empacotam o código da aplicação junto com todas as suas dependências. Isso garante que a aplicação funcione de forma consistente em qualquer ambiente - seja no seu computador, no servidor de produção ou na máquina de outro desenvolvedor.
 
-Follow these steps:
+### Vantagens dos Containers:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+✅ **Portabilidade**: "Funciona na minha máquina" deixa de ser problema  
+✅ **Isolamento**: Cada container roda de forma independente  
+✅ **Eficiência**: Mais leve que máquinas virtuais tradicionais  
+✅ **Consistência**: Mesmo ambiente do desenvolvimento à produção  
+✅ **Escalabilidade**: Fácil de replicar e escalar horizontalmente
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🚀 Como Executar o Projeto
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Pré-requisitos
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+- Docker instalado ([Download Docker](https://www.docker.com/get-started))
+- Docker Compose instalado (geralmente já vem com o Docker)
+- Git (para clonar o repositório)
+
+### Passo a Passo
+
+1. **Clone o repositório**
+```bash
+git clone <URL_DO_SEU_REPOSITORIO>
+cd <NOME_DA_PASTA>
 ```
 
-**Edit a file directly in GitHub**
+2. **Crie a estrutura de pastas para o Flask**
+```bash
+mkdir flask-app
+mkdir flask-app/templates
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+3. **Copie os arquivos necessários**
 
-**Use GitHub Codespaces**
+Acesse a página de documentação do projeto navegando para `/docs` na interface web ou consulte o arquivo `src/pages/Documentation.tsx` que contém todos os códigos necessários:
+- `app.py` (aplicação Flask)
+- `requirements.txt` (dependências Python)
+- `Dockerfile` (instruções para criar a imagem)
+- `docker-compose.yml` (orquestração dos containers)
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+4. **Inicie os containers**
+```bash
+docker-compose up --build
+```
 
-## What technologies are used for this project?
+5. **Configure o banco de dados**
+```bash
+# Em outro terminal, acesse o container do MySQL
+docker exec -it <container-mysql-id> mysql -u root -p
+# Senha: rootpassword
 
-This project is built with:
+# Dentro do MySQL
+USE flask_db;
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+# Execute o SQL para criar a tabela de usuários
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
 
-## How can I deploy this project?
+6. **Acesse a aplicação**
 
-Simply open [Lovable](https://lovable.dev/projects/50fa2c31-d455-4e04-93de-358222f5c861) and click on Share -> Publish.
+Abra o navegador em: `http://localhost:5000`
 
-## Can I connect a custom domain to my Lovable project?
+## 📁 Estrutura do Projeto
 
-Yes, you can!
+```
+├── src/                      # Código React (frontend)
+│   ├── components/          # Componentes reutilizáveis
+│   ├── pages/              # Páginas da aplicação
+│   └── ...
+├── flask-app/              # Aplicação Flask (backend)
+│   ├── app.py             # Código principal do Flask
+│   ├── requirements.txt   # Dependências Python
+│   ├── Dockerfile         # Instruções para container
+│   └── templates/         # Templates HTML
+├── docker-compose.yml     # Orquestração dos containers
+└── README.md             # Este arquivo
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🎨 Funcionalidades
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- ✨ Interface moderna e responsiva
+- 🔐 Sistema de autenticação (login/registro)
+- 📊 Dashboard interativo
+- 📚 Documentação completa integrada
+- 🐳 Ambiente completamente containerizado
+- 🗄️ Persistência de dados com MySQL
+
+## 🧪 Comandos Úteis do Docker
+
+```bash
+# Ver containers em execução
+docker ps
+
+# Ver logs dos containers
+docker-compose logs -f
+
+# Parar os containers
+docker-compose down
+
+# Reiniciar os containers
+docker-compose restart
+
+# Reconstruir as imagens
+docker-compose up --build
+
+# Remover volumes (cuidado: apaga os dados do banco)
+docker-compose down -v
+```
+
+## 📖 Aprendizados
+
+Este projeto demonstra na prática conceitos fundamentais de DevOps e desenvolvimento moderno:
+
+- Como containerizar uma aplicação web
+- Gerenciamento de múltiplos serviços com Docker Compose
+- Comunicação entre containers (aplicação e banco de dados)
+- Persistência de dados em containers
+- Boas práticas de desenvolvimento com ambientes isolados
+
+## 👨‍💻 Desenvolvedor
+
+**Caio Lima**
+
+Projeto desenvolvido como atividade avaliativa para a disciplina de Fundamentos do Desenvolvimento com Containers na **Faculdade Descomplica**.
+
+## 📝 Licença
+
+Este é um projeto acadêmico desenvolvido para fins educacionais.
+
+---
+
+⭐ Se este projeto te ajudou a entender melhor sobre containers e Docker, considere dar uma estrela no repositório!
